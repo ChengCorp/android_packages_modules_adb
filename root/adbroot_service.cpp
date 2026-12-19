@@ -43,7 +43,7 @@ using ::android::base::SetProperty;
 using ::android::base::Trim;
 using ::android::base::WriteStringToFile;
 
-ADBRootService::ADBRootService() : enabled_(false) {
+ADBRootService::ADBRootService() : enabled_(__android_log_is_debuggable()) {
     std::string buf;
     if (ReadFileToString(kStoragePath + kEnabled, &buf)) {
         enabled_ = std::stoi(Trim(buf));
